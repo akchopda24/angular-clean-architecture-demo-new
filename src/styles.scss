@@ -1,1 +1,48 @@
-/* You can add global styles to this file, and also import other style files */
+/* MUST be at the very top */
+@use '@angular/material' as mat;
+
+/* Apply Material 3 theme */
+html {
+  height: 100%;
+
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  margin: 0;
+  height: 100%;
+}
+
+/* Optional: smoother app look */
+* {
+  box-sizing: border-box;
+}
+
+/* ========== GLOBAL THEME VARIABLES ========== */
+/* LIGHT THEME (default) */
+:root {
+  --bg-sidebar: #1e293b;
+  --bg-topbar: #ffffff;
+  --bg-page: #f8fafc;
+  --text-primary: #1e293b;
+}
+
+/* DARK THEME */
+body.dark-mode {
+  --bg-sidebar: #0f172a;
+  --bg-topbar: #111827;
+  --bg-page: #0f172a;
+  --text-primary: #f1f5f9;
+}

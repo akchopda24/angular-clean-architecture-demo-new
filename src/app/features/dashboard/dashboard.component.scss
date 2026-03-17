@@ -1,0 +1,53 @@
+.dashboard {
+  max-width: 1100px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* 🔥 Override Angular Material Card */
+
+mat-card {
+  flex: 1;
+  padding: 24px;
+  border-radius: 16px;
+  transition: 0.2s ease;
+
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+mat-card h3 {
+  color: var(--text-secondary);
+}
+
+mat-card h2 {
+  font-size: 28px;
+  margin-top: 12px;
+  color: var(--text-primary);
+}
+
+mat-card:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -250px;
+    transition: 0.3s;
+  }
+}

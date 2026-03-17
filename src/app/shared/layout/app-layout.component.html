@@ -1,0 +1,73 @@
+<div class="layout" [ngClass]="userRole">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar"
+         [class.open]="sidebarOpen"
+         [class.mobile]="isMobile">
+
+    <div class="logo">Clean Admin</div>
+
+    <nav class="menu">
+      <a *ngFor="let item of menuItems"
+         [routerLink]="item.path"
+         routerLinkActive="active"
+         (click)="isMobile && toggleSidebar()">
+
+        <span class="icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- OVERLAY (ONLY MOBILE) -->
+  <div class="overlay"
+       *ngIf="isMobile && sidebarOpen"
+       (click)="toggleSidebar()">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <header class="topbar">
+
+      <button class="menu-toggle"
+              *ngIf="isMobile"
+              (click)="toggleSidebar()">
+        ☰
+      </button>
+
+      <h2>Clean Architecture App</h2>
+
+      <div class="user-profile">
+
+        <div class="profile-info">
+          <div class="avatar">
+            {{ currentUser?.name?.charAt(0) }}
+          </div>
+
+          <div class="details">
+            <div class="name">{{ currentUser?.name }}</div>
+            <div class="role">{{ userRole | titlecase }}</div>
+          </div>
+        </div>
+
+        <button class="icon-btn"
+                (click)="toggleDarkMode()">🌙</button>
+
+        <button class="logout-btn"
+                (click)="logout()">Logout</button>
+
+      </div>
+
+    </header>
+
+    <!-- <main class="page">
+      <router-outlet></router-outlet>
+    </main> -->
+    <div class="page" [@fadeAnimation]="o.isActivated ? o.activatedRoute : ''">
+  <router-outlet #o="outlet"></router-outlet>
+</div>
+
+  </div>
+
+</div>
